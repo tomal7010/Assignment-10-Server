@@ -3,7 +3,7 @@ const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 const cors = require('cors');
 require('dotenv').config();
 const app = express();
-const port = process.env.port || 3000;
+const port = process.env.PORT || 3000;
 
 // Middleware
 app.use(cors());
@@ -22,7 +22,7 @@ const client = new MongoClient(uri, {
 
 async function run() {
   try {
-    await client.connect();
+    //await client.connect();
 
     // Collections
     const gardenersCollection = client.db("gardeningApp").collection("gardeners");
@@ -42,7 +42,7 @@ async function run() {
       }
     });
 
-    // ✅ NEW: Get all gardeners (active + inactive) for "Explore Gardeners" page
+    //  NEW: Get all gardeners (active + inactive) for "Explore Gardeners" page
 app.get('/all-gardeners', async (req, res) => {
     try {
       const allGardeners = await gardenersCollection.find().toArray(); // no filter
@@ -89,7 +89,7 @@ app.get('/all-gardeners', async (req, res) => {
       }
     });
 
-    //  NEW: Get ALL shared tips (Public + Hidden) — for "My Tips" page
+    //  Get ALL shared tips (Public + Hidden) — for "My Tips" page
     app.get('/my-tips', async (req, res) => {
       try {
         const allTips = await sharedTipsCollection.find().toArray(); // No filter
@@ -169,8 +169,8 @@ app.get('/all-gardeners', async (req, res) => {
     });
 
     // DB ping check
-    await client.db("admin").command({ ping: 1 });
-    console.log("✅ Connected to MongoDB!");
+   // await client.db("admin").command({ ping: 1 });
+    //console.log(" Connected to MongoDB!");
   } finally {
     // Keep the server running
   }
@@ -184,5 +184,8 @@ app.get('/', (req, res) => {
 
 // Start server
 app.listen(port, () => {
-  console.log(`🚀 Server running on port ${port}`);
+  console.log(` Server running on port ${port}`);
 });
+
+
+
